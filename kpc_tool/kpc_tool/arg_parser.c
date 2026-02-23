@@ -8,7 +8,7 @@ static void print_usage(const char* tool_name) {
     printf("Optional:\n");
     printf("  -p, --target-pid <pid>              The process ID to profile.\n");
     printf("  -t, --total-profile-time <seconds>  The total time in seconds to run the profiler (Default: 10).\n");
-    printf("  -s, --sample-period <seconds>       The sampling period in seconds (Default: 0.0001).\n");
+    printf("  -s, --sample-period <seconds>       The sampling period in seconds (Default: 0.001).\n");
     printf("  -h, --help                          Display this help message.\n\n");
     printf("Example:\n");
     printf("  %s --target-pid 12345 --total-profile-time 10\n", tool_name);
