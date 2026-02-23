@@ -5,7 +5,7 @@ int main(int argc, char * argv[]) {
     struct profiler_config config = {
         .target_pid = -1,          // Default -1 for all processes
         .total_profile_time = 10,  // Default to 10s
-        .sample_period = 0.0001    // Default to 10ms
+        .sample_period = 0.001    // Default to 1ms
     };
     
     parse_arguments(argc, argv, &config);
