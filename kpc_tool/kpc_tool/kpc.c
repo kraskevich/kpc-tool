@@ -8,7 +8,7 @@
 #include <stdlib.h>
 #include <signal.h>
 
-static volatile int stop_requested = 0;
+static volatile sig_atomic_t stop_requested = 0;
 static void sigint_handler(int signum) {
     stop_requested = 1;
 }
