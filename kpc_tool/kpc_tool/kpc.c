@@ -6,6 +6,13 @@
 #include <unistd.h>         // for usleep()
 #include <string.h>
 #include <stdlib.h>
+#include <signal.h>
+
+static volatile int stop_requested = 0;
+static void sigint_handler(int signum) {
+    stop_requested = 1;
+}
+
 
 
 // -----------------------------------------------------------------------------
@@ -267,7 +274,13 @@ int profile_process(const int target_pid, const double total_profile_time, const
     kd_buf *buf_end = buf_hdr + buf_capacity;
     
     double begin = get_timestamp();
+    stop_requested = 0;
+    void (*old_handler)(int) = signal(SIGINT, sigint_handler);
     while (buf_hdr) {
+        if (stop_requested) {
+            printf("\nStopping profile due to Ctrl+C...\n");
+            break;
+        }
         // wait for more buffer
         usleep(2 * sample_period * 1000000);
         
@@ -307,6 +320,7 @@ int profile_process(const int target_pid, const double total_profile_time, const
         double now = get_timestamp();
         if (now - begin > total_profile_time + sample_period) break;
     }
+    signal(SIGINT, old_handler);
     
     
     
